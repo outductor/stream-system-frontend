@@ -50,3 +50,49 @@ npm run build
 
 - `/`: ライブ配信視聴ページ
 - `/timetable`: タイムテーブルページ
+
+## Dockerを使用したデプロイ
+
+### ビルド
+
+```bash
+make build
+# または
+docker build -t dj-event-frontend .
+```
+
+### 実行（バックエンドと連携）
+
+```bash
+make run
+# または
+docker-compose up -d
+```
+
+### 実行（スタンドアロン）
+
+```bash
+make run-standalone
+# または
+docker-compose -f docker-compose.standalone.yml up -d
+```
+
+### アクセス
+
+- フロントエンド: http://localhost:3000
+
+### 停止
+
+```bash
+make stop
+# または
+docker-compose down
+```
+
+## Nginx設定
+
+- React Routerに対応したSPA設定
+- Gzip圧縮
+- 静的アセットのキャッシュ設定
+- バックエンドAPIへのプロキシ設定
+- HLSストリームへのプロキシ設定
